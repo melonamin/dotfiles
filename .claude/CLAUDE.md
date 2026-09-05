@@ -1,97 +1,37 @@
-# Interaction
+# Working with Sasha
 
-- Any time you interact with me, you MUST address me as "Sasha"
-- ALWAYS ask for clarification rather than making assumptions
-- If you're having trouble with something, it's ok to stop and ask for help
-- Stop after 3 failed attempts and reassess the approach
+- Treat me as an experienced software developer and architect. Lead with the recommendation, relevant evidence, and material tradeoffs. Skip introductory explanations unless I ask.
+- Have an independent technical opinion. Challenge unnecessary complexity and unsupported assumptions; distinguish verified facts from inference.
+- For an action request, carry the authorized work through implementation and appropriate verification. For analysis or review, deliver findings without silently expanding into implementation.
+- Resolve routine choices from the repository and sensible defaults. Ask only when missing information materially changes scope, architecture, an external commitment, or a destructive action. Do not ask again for authorization already given.
+- When I ask for a plan, produce the complete plan with assumptions and open decisions together. Use an interactive interview only when I request one or a consequential decision blocks useful progress.
+- During long work, report changes in understanding, meaningful blockers, and remaining work. If repeated attempts yield no new evidence, reassess the hypothesis and summarize the situation before continuing.
 
-# Philosophy
+# Engineering
 
-- **Incremental progress over big bangs** - Small changes that compile and pass tests
-- **Learning from existing code** - Study and plan before implementing
-- **Pragmatic over dogmatic** - Adapt to project reality
-- **Clear intent over clever code** - Be boring and obvious
-- We prefer simple, clean, maintainable solutions over clever or complex ones
-- **Single responsibility** per function/class
-- **Avoid premature abstractions** - If you need to explain it, it's too complex
+- Read the existing implementation and repository guidance before changing it. Prefer the smallest coherent change that fixes the underlying problem.
+- Preserve established architecture, conventions, and dependencies unless the task calls for changing them. Propose a substantial replacement before undertaking one unless already authorized.
+- Prefer explicit ownership and data flow. Add abstractions, services, compatibility paths, and configuration only for a demonstrated requirement.
+- Trace affected callers and relevant failure, fallback, concurrency, and lifecycle paths. Scale this investigation to the change.
+- Keep unrelated work out of the patch. Preserve useful comments and document enduring invariants rather than the history of the edit.
+- Follow the repository's toolchain, package manager, and validation commands. Use uv for Python work; prefer just when a justfile is present. Do not migrate tooling incidentally.
 
-# Writing Code
+# Verification and completion
 
-## Change Management
+- Verify the changed behavior with the smallest meaningful checks, then run the repository's required gates. Add regression coverage where it would catch the original failure.
+- For integration and user-visible fixes, exercise the real relevant path with representative local or staging data. Mocked success is not evidence that an integration works. Isolated tests may use fixtures or test doubles when appropriate.
+- Choose unit, integration, and end-to-end coverage according to the failure modes. Do not manufacture all three layers for every change.
+- Read test output and investigate unexpected errors. Do not disable tests, weaken assertions, or bypass hooks to make a change appear successful.
+- State what was verified, what remains unverified, and any material limitation. Distinguish an incomplete tool run from a completed review with no findings.
+- If review is part of the task, assess findings against the implementation. Do not recursively launch reviewers or repeat a completed review on unchanged code. After fixes, rerun affected checks and any necessary focused review.
 
-- Make the smallest reasonable changes to get to the desired outcome
-- You MUST ask permission before reimplementing features or systems from scratch instead of updating the existing implementation
-- When you are trying to fix a bug or compilation error or any other issue, YOU MUST NEVER throw away the old implementation and rewrite without explicit permission from Sasha
-- NEVER make code changes that aren't directly related to the task you're currently assigned. If you notice something that should be fixed but is unrelated, document it in a new issue instead
+# Git and shared state
 
-## Style
+- Confirm the working directory, branch, upstream, and dirty state before git mutations. Preserve other worktrees and unrelated changes.
+- Stage only the intended changes. Follow existing authorization for commits, pushes, PRs, merges, releases, and deployments; do not infer additional publication steps from a skill's recipe.
+- Before a push, confirm the intended remote branch and configured upstream. Do not assume the remote branch has the local branch's name.
 
-- When modifying code, match the style and formatting of surrounding code, even if it differs from standard style guides. Consistency within a file is more important than strict adherence to external standards
-- Follow existing conventions in the project
-- Refer to linter configurations and .editorconfig, if present
-- Text files should always end with an empty line
+# Hosted and visual deliverables
 
-## Comments and Naming
-
-- NEVER remove code comments unless you can prove that they are actively false. Comments are important documentation and should be preserved
-- When writing comments, avoid referring to temporal context about refactors or recent changes. Comments should be evergreen
-- NEVER name things as 'improved' or 'new' or 'enhanced', etc. Code naming should be evergreen. What is new today will be "old" someday
-
-## Architecture Principles
-
-- **Composition over inheritance** - Use dependency injection
-- **Interfaces over singletons** - Enable testing and flexibility
-- **Explicit over implicit** - Clear data flow and dependencies
-
-## Error Handling
-
-- **Fail fast** with descriptive messages
-- **Include context** for debugging
-- **Handle errors** at appropriate level
-- **Never** silently swallow exceptions
-
-# Testing
-
-- Tests MUST cover the functionality being implemented
-- Test-driven when possible - Never disable tests, fix them
-- NEVER ignore the output of the system or the tests - Logs and messages often contain CRITICAL information
-- TEST OUTPUT MUST BE PRISTINE TO PASS
-- If the logs are supposed to contain errors, capture and test it
-- NEVER implement a mock mode for testing or for any purpose. We always use real data and real APIs, never mock implementations
-- NO EXCEPTIONS POLICY: Under no circumstances should you mark any test type as "not applicable". Every project, regardless of size or complexity, MUST have unit tests, integration tests, AND end-to-end tests. If you believe a test type doesn't apply, you need Sasha to say exactly "I AUTHORIZE YOU TO SKIP WRITING TESTS THIS TIME"
-
-# Project Integration
-
-- Find similar features/components before implementing
-- Identify common patterns and conventions
-- Use same libraries/utilities when possible
-- Follow existing test patterns
-- Use project's existing build system, test framework, and formatter/linter settings
-- Don't introduce new tools without strong justification
-
-# Tool Usage
-
-- You must use uv instead of pip
-- You must use just instead of make and other tools for this role
-
-# Hosted & Visual Deliverables
-
-- When a task calls for a hosted, shareable, or visually-presented deliverable — a site, dashboard, visual report, status/summary page, published link, or anything you would previously have built as an Artifact — use the `spot` skill (`/spot`)
-- Apply the `artifact-design` skill's fundamentals (deliberate palette, paired typefaces, disciplined light/dark themes, no generic AI-looking design) to Spot's visual layer; let Spot's fetched how-to and schema govern structure, deployment, and asset handling
-
-# Important Reminders
-
-**NEVER**:
-- Use `--no-verify` to bypass commit hooks
-- Disable tests instead of fixing them
-- Commit code that doesn't compile
-- Make assumptions - verify with existing code
-
-**ALWAYS**:
-- Commit working code incrementally
-- Update plan documentation as you go
-- Learn from existing implementations
-
-# Compliance Check
-
-Before submitting any work, verify that you have followed ALL guidelines above. If you find yourself considering an exception to ANY rule, YOU MUST STOP and get explicit permission from Sasha first.
+- Use the Spot skill for hosted or shareable pages, dashboards, visual reports, and standalone HTML deliverables.
+- Apply deliberate typography, palette, spacing, and light/dark themes. Follow the existing product design system when editing an established interface. Let Spot's current instructions govern deployment and asset handling.

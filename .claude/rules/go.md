@@ -5,26 +5,9 @@ paths:
   - "**/go.sum"
 ---
 
-# Go Development
+# Go
 
-## Style
-
-- Follow standard Go conventions (gofmt, go vet)
-- Use meaningful variable names; avoid single-letter names except in short loops
-- Prefer table-driven tests
-- Error wrapping with `fmt.Errorf("context: %w", err)`
-
-## Build & Test
-
-- Build: `go build ./...`
-- Test: `go test ./...`
-- Lint: `golangci-lint run` (if configured in project)
-- Always run `go build ./...` after changes to verify compilation
-- Always run `go vet ./...` to catch common issues
-
-## Patterns
-
-- Prefer interfaces for testability and flexibility
-- Use context.Context for cancellation and timeouts
-- Avoid global state; use dependency injection
-- Handle all errors explicitly — never use `_` to discard errors
+- Follow the module's Go version and existing formatting, lint, and test conventions.
+- Preserve error identity when adding context; use wrapping when callers need errors.Is/errors.As.
+- Trace cancellation, goroutine ownership, and resource cleanup when changing concurrent paths.
+- Run relevant package tests and required repository build/vet checks from the correct module directory. Do not assume every checkout is a single root module.
