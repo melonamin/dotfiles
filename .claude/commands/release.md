@@ -1,28 +1,9 @@
-Prepare and publish a release for the current project. Argument $ARGUMENTS is the version (e.g. "v1.2.0") or bump type (e.g. "patch", "minor", "major"). If empty, analyze commits to suggest the appropriate bump.
+Prepare and publish the requested project release. $ARGUMENTS supplies the version, bump, or scope; an explicit prepare-only request stops before publication.
 
-Follow these steps:
+Inspect repository guidance, checkout, dirty/index state, branch/upstream, existing tags, version sources, and release automation. Determine the intended release line and target from this evidence. Do not assume the latest tag belongs to this package or branch. Resolve an explicit version or bump using the project's policy; if a consequential version or destination is unresolved, prepare the notes and checks before asking for that decision.
 
-1. **Determine version**: If a specific version was given, use it. If a bump type was given (patch/minor/major), calculate the next version from the latest git tag. If neither, analyze commits since the last tag and suggest a version based on conventional commits / semantic versioning. Ask the user to confirm.
+Follow the actual release pipeline, including required tests, builds, changelog/version updates, and artifact verification. Read applicable commit, update-changelog, and github skills before those operations. Use the project's supported artifact matrix; do not invent cross-platform binaries or a Homebrew update. Avoid duplicating tags or releases managed by CI.
 
-2. **Generate release notes**: Analyze all commits since the last git tag. Group them by category:
-   - Features (feat:, add:)
-   - Bug Fixes (fix:)
-   - Improvements (refactor:, perf:, improve:)
-   - Other notable changes
-   Write concise, user-facing descriptions (not raw commit messages).
+Stage only release-owned changes. Confirm the intended remote/upstream before pushing. Carry out publication already authorized by the release request; do not ask again for the same authorization. A separate tap, registry, or deployment outside the established release scope needs its own authorization. Do not publish after failed required checks.
 
-3. **Update changelog**: Look for CHANGELOG.md or docs/release-notes/ in the project. Update the appropriate file with the new version and release notes. Follow the existing format in the file. If no changelog exists, ask the user where to put release notes.
-
-4. **Build verification**: Run the project's build command to ensure everything compiles cleanly. Do NOT proceed if the build fails.
-
-5. **Create release commit and tag**: Stage the changelog changes, commit with message "Release <version>", and create an annotated git tag.
-
-6. **Build release artifacts**: If the project has a build script for release binaries (check Makefile, justfile, Scripts/, .github/workflows/ for patterns), run it. For Go projects, build for common platforms (darwin/arm64, darwin/amd64, linux/amd64). For Swift/macOS projects, build the Release configuration.
-
-7. **Create GitHub release**: Use `gh release create <tag> --title "<version>" --notes-file <tempfile>` with the release notes. Attach any built artifacts.
-
-8. **Update Homebrew formula**: If a Homebrew formula exists (check for a Formula/ dir, homebrew-tap repo reference, or cask), update it with the new version and SHA256. Ask the user for confirmation before pushing to the tap repo.
-
-9. **Summary**: Show the user what was done and what needs manual attention (e.g. pushing, App Store submission).
-
-IMPORTANT: Ask for user confirmation before pushing tags, creating the GitHub release, and updating Homebrew. These are irreversible actions.
+Report the version, commit/tag, published release or pipeline status, checks, and anything still incomplete. A triggered pipeline is not a verified successful release.

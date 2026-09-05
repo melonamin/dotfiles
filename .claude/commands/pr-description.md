@@ -1,5 +1,1 @@
-Create a detailed descriptions of changes in this PR. Here is a step-by-step instructions:
-
-* Gather post ideas, substitude <current_branch> with current branch in git: mpt --git.branch <current_branch> --openai.enabled --google.enabled --anthropic.enabled --max-file-size=200000 --timeout=5m -p "Review the changes. Write a detailed summary of changes inplemented. Include architucture changes and new ideas implemented, have a TLDR section".
-* Using the command's output, create a your own post, using the best points from all of them.
-* Output the result, both your version and all source versions, into a file in markdown
+Draft a PR title and description for $ARGUMENTS using the repository template and writing-style skill. Inspect the actual PR base, branch diff, relevant implementation, and available validation evidence. Lead with the concrete problem and resulting behavior; include material tradeoffs and tests actually run. Scale length to the change. Do not invent validation, run multiple models by default, or describe abandoned approaches as part of the final implementation. Return the draft in chat, or write the requested output file. Posting or updating the PR requires authorization from the request.
