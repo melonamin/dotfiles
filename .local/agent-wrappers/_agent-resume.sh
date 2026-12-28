@@ -69,13 +69,21 @@ agent_pane_key() {
 }
 
 # Echo saved session id only when saved cwd == $PWD; otherwise empty.
+# Optional $2 names a validator function (agent_*_session_exists) run with the
+# id: the agents hard-fail on --resume/resume with a vanished session ("No
+# conversation found with session ID: ..."), so a stale id is dropped — state
+# file removed — and the wrapper starts fresh instead.
 agent_read_resume_id() {
-    local state_file="$1"
+    local state_file="$1" validate="${2:-}"
     [[ -f "$state_file" ]] || return 0
     local saved_cwd saved_id
     saved_cwd=$(sed -n 's/^cwd=//p' "$state_file" | head -1)
     saved_id=$(sed -n 's/^id=//p' "$state_file" | head -1)
     if [[ "$saved_cwd" == "$PWD" && -n "$saved_id" ]]; then
+        if [[ -n "$validate" ]] && ! "$validate" "$saved_id"; then
+            rm -f -- "$state_file"
+            return 0
+        fi
         printf '%s' "$saved_id"
     fi
 }
@@ -120,6 +128,26 @@ agent_claude_project_dir() {
 agent_pi_sessions_dir() {
     local cwd="${1#/}"
     echo "$HOME/.pi/agent/sessions/--${cwd//\//-}--"
+}
+
+# Session-file existence checks, one per agent. Used as validators by
+# agent_read_resume_id so a pruned/deleted session never reaches --resume.
+agent_claude_session_exists() {
+    [[ -f "$(agent_claude_project_dir "$PWD")/$1.jsonl" ]]
+}
+
+# codex rollouts live under sessions/YYYY/MM/DD, so search the whole tree.
+agent_codex_session_exists() {
+    local base="${CODEX_HOME:-$HOME/.codex}/sessions"
+    [[ -d "$base" ]] || return 1
+    [[ -n "$(find "$base" -type f -name "rollout-*-$1.jsonl" -print -quit 2>/dev/null)" ]]
+}
+
+agent_pi_session_exists() {
+    local dir
+    dir=$(agent_pi_sessions_dir "$PWD")
+    [[ -d "$dir" ]] || return 1
+    [[ -n "$(find "$dir" -maxdepth 1 -type f -name "*_$1.jsonl" -print -quit 2>/dev/null)" ]]
 }
 
 agent_capture_claude() {

@@ -46,7 +46,7 @@ fi
 state="$STATE_DIR/pi-$(agent_pane_key)"
 launch_ts=$(date +%s)
 
-resume_id=$(agent_read_resume_id "$state")
+resume_id=$(agent_read_resume_id "$state" agent_pi_session_exists)
 if [[ -n "$resume_id" ]]; then
     "$real_pi" --session "$resume_id" "$@"
 else

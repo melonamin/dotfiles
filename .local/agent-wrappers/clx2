@@ -20,7 +20,7 @@ agent_share_files "$HOME/.claude" "$CLAUDE_CONFIG_DIR" \
 state="$STATE_DIR/clx2-$(agent_pane_key)"
 launch_ts=$(date +%s)
 
-resume_id=$(agent_read_resume_id "$state")
+resume_id=$(agent_read_resume_id "$state" agent_claude_session_exists)
 if [[ -n "$resume_id" ]]; then
     claude --dangerously-skip-permissions --resume "$resume_id" "$@"
 else

@@ -10,7 +10,7 @@ launch_ts=$(date +%s)
 # Global codex flags carried from the original alias.
 codex_opts=(-c model_reasoning_effort=high --dangerously-bypass-approvals-and-sandbox)
 
-resume_id=$(agent_read_resume_id "$state")
+resume_id=$(agent_read_resume_id "$state" agent_codex_session_exists)
 if [[ -n "$resume_id" ]]; then
     codex "${codex_opts[@]}" resume "$resume_id" "$@"
 else
