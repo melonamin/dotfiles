@@ -1,0 +1,37 @@
+[directory]
+style = "bold cyan"
+truncate_to_repo = false
+truncation_length = 1
+fish_style_pwd_dir_length = 1
+[git_commit]
+commit_hash_length = 8
+style = "bold white"
+[git_state]
+format = '[\($state( $progress_current of $progress_total)\)]($style) '
+[git_branch]
+style = "bold green"
+format = "[\\[[$branch$tag](bold green)\\]](bold white)"
+[git_status]
+format = ' ([\[$conflicted$deleted$renamed$modified$staged$untracked$ahead_behind\]]($style))'
+[hostname]
+ssh_only = false
+format = "<[$hostname]($style)>"
+trim_at = "-"
+style = "bold dimmed white"
+disabled = true
+[aws]
+disabled=true
+[package]
+disabled = true
+[python]
+format = "[$symbol$version]($style) "
+style = "bold green"
+[rust]
+format = "[$symbol$version]($style) "
+style = "bold green"
+[username]
+style_user = "bold dimmed blue"
+show_always = false
+format = """
+[$directory](bold cyan)($git_branch$git_state$git_status)
+$time $hostname $username [»](bold green) """

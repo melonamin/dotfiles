@@ -3,6 +3,7 @@
 
 fish_add_path -g /usr/local/bin
 fish_add_path -g $HOME/.local/bin
+fish_add_path -g $HOME/.local/agent-wrappers
 fish_add_path -g $HOME/.local/share/omarchy/bin
 fish_add_path -g $HOME/.claude/local
 fish_add_path -g $HOME/.emacs.d/bin

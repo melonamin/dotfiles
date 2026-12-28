@@ -64,5 +64,5 @@ alias oh="uvx --python 3.12 --from openhands-ai openhands"
 test -f ~/Developer/.bin/dev-helpers.fish && source ~/Developer/.bin/dev-helpers.fish
 
 # >>> agterm agent-status >>>
-source '/home/sasha/.config/agterm/agent-status/shell/integration.fish'
+source "$HOME/.config/agterm/agent-status/shell/integration.fish"
 # <<< agterm agent-status <<<

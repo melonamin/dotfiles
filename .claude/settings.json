@@ -8,7 +8,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "'/home/sasha/.config/agterm/agent-status/agterm-agent-status.sh' blocked"
+            "command": "\"$HOME/.config/agterm/agent-status/agterm-agent-status.sh\" blocked"
           }
         ]
       }
@@ -18,7 +18,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "'/home/sasha/.config/agterm/agent-status/agterm-agent-status.sh' active --blink"
+            "command": "\"$HOME/.config/agterm/agent-status/agterm-agent-status.sh\" active --blink"
           }
         ]
       }
@@ -40,7 +40,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "'/home/sasha/.config/agterm/agent-status/agterm-agent-status.sh' completed --auto-reset"
+            "command": "\"$HOME/.config/agterm/agent-status/agterm-agent-status.sh\" completed --auto-reset"
           }
         ]
       }
@@ -50,7 +50,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "'/home/sasha/.config/agterm/agent-status/agterm-agent-status.sh' active --blink"
+            "command": "\"$HOME/.config/agterm/agent-status/agterm-agent-status.sh\" active --blink"
           }
         ]
       }
