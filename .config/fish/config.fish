@@ -31,7 +31,7 @@ atuin init fish | source
 mise activate fish | source
 
 function manz
-    man $argv | col -b | zed -
+    man $argv | col -b | nvim -
 end
 
 # bun

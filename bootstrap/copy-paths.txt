@@ -21,7 +21,6 @@
 .config/swiftkey
 .config/tmux
 .config/yazi
-.config/zed
 .devcontainers
 .exports
 .gitconfig

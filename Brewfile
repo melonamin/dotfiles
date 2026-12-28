@@ -225,7 +225,6 @@ cask "wezterm"
 cask "wireshark-app"
 cask "xbar"
 cask "xcodes-app"
-cask "zed"
 mas "1Password for Safari", id: 1569813296
 mas "Anybuffer", id: 1330815414
 mas "appIconMaker", id: 1483484785

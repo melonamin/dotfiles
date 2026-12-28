@@ -5,7 +5,7 @@ items you use:
 
 - Sign into 1Password, then enable its SSH agent and CLI integration.
 - Authenticate GitHub (`gh auth login`) and verify SSH access.
-- Sign into Chromium, Discord, Signal, Spotify, Steam, Typora, and Zed.
+- Sign into Chromium, Discord, Signal, Spotify, Steam, and Typora.
 - Authenticate Claude/Codex profiles with the launchers documented in the
   `melonamin.multi-agents` plugin.
 - Configure Home Assistant and any other plugin credentials locally.

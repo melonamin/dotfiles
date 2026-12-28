@@ -34,7 +34,6 @@ lutris
 mosh
 noto-fonts-extra
 ollama-vulkan
-omazed
 openai-codex-desktop
 openbox
 python-protobuf
@@ -62,5 +61,4 @@ xdotool
 xmlstarlet
 xorg-server-xvfb
 yq
-zed
 zsh

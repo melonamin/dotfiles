@@ -1,5 +1,5 @@
 # Make vim the default editor.
-set -gx EDITOR 'zed --wait'
+set -gx EDITOR nvim
 
 # Make Python use UTF-8 encoding for output to stdin, stdout, and stderr.
 set -gx PYTHONIOENCODING 'UTF-8'

@@ -4,10 +4,6 @@
 - key: t
   title: Ghostty
   action: launch:///Applications/Ghostty.app
-- key: z
-  title: Zed
-  action: launch:///Applications/Zed.app
-  hotkey: ctrl+cmd+z
 - key: v
   title: Visual Studio Coded
   action: launch:///Applications/Visual Studio Code.app
