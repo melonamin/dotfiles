@@ -3,7 +3,11 @@ font-size = 12
 link-url = false
 shell-integration = detect
 term = xterm-256color
-copy-on-select = true
+copy-on-select = false
+
+# Keep Omarchy's universal terminal shortcuts on the main clipboard.
+keybind = shift+insert=paste_from_clipboard
+keybind = control+insert=copy_to_clipboard
 
 keybind = global:super+ctrl+alt+shift+s=toggle_quick_terminal
 quick-terminal-animation-duration = 0
@@ -47,7 +51,7 @@ mouse-shift-capture = never
 # palette = 8=#6A6A6A
 
 # Import Omarchy theme
-config-file = ?~/.config/omarchy/current/theme/ghostty.conf
+config-file = ?~/.local/state/omarchy/current/theme/ghostty.conf
 
 #keybind = super+f=write_screen_file:open
 #keybind = shift+enter=text:\n
@@ -96,3 +100,6 @@ async-backend = epoll
 # Run as a background systemd user service for instant new windows.
 # Service: app-com.mitchellh.ghostty.service (D-Bus activated, +new-window).
 quit-after-last-window-closed = false
+
+# Legacy encoding sends Alt+Shift+Enter the same as Alt+Enter; send CSI-u so tmux can match M-S-Enter.
+keybind = alt+shift+enter=csi:13;4u
