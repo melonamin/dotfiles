@@ -270,8 +270,15 @@ Panel {
     if (!p) return ""
     if (String(p.usageStatusText || "") !== "") return p.usageStatusText
     var tier = String(p.tierLabel || "")
-    if (tier === "") return "Subscription"
-    return tier.charAt(0).toUpperCase() + tier.slice(1)
+    var label = tier === "" ? "Subscription" : tier.charAt(0).toUpperCase() + tier.slice(1)
+    var resets = availableResetText(p)
+    return resets === "" ? label : label + " · " + resets
+  }
+
+  function availableResetText(p) {
+    if (!p || String(p.providerKind || "") !== "codex") return ""
+    var count = Math.max(0, Math.floor(Number(p.availableResets || 0)))
+    return count > 0 ? count + " reset" + (count === 1 ? "" : "s") : ""
   }
 
   // Local calendar date, recomputed from nowMs so a panel left open across
@@ -887,6 +894,7 @@ Panel {
     readonly property string email: account ? String(account.email || "") : ""
     readonly property bool weeklyAlarming: !!weekly && weekly.percent >= 0.9
     readonly property bool sessionAlarming: !!session && session.percent >= 0.9
+    readonly property string availableResets: root.availableResetText(account)
     readonly property string resetText: {
       if (!weekly) return String(account ? account.usageStatusText || "Weekly limit unavailable" : "")
       var remaining = root.resetMsFor(weekly)
@@ -947,7 +955,10 @@ Panel {
           id: weeklyValue
           anchors.right: parent.right
           anchors.verticalCenter: parent.verticalCenter
-          text: overviewRow.weekly ? Math.round(overviewRow.weekly.percent * 100) + "%" : "—"
+          text: {
+            var percent = overviewRow.weekly ? Math.round(overviewRow.weekly.percent * 100) + "%" : "—"
+            return overviewRow.availableResets === "" ? percent : percent + " · " + overviewRow.availableResets
+          }
           color: overviewRow.weeklyAlarming ? root.urgent : root.foreground
           font.family: root.fontFamily
           font.pixelSize: Style.font.caption

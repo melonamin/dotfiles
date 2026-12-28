@@ -57,8 +57,28 @@ account_email() {
     printf '%s' "$email"
 }
 
+collect_account_record() {
+    local provider="$1" account_id="$2" name="$3" selector="$4" account_home="$5"
+    local sort_order="$6" launch_command="$7" login_hint="$8"
+    local command=(
+        uv run "$plugin_dir/collect-account-limits.py"
+        --provider "$provider"
+        --account-id "$account_id"
+        --name "$name"
+        --selector-label "$selector"
+        --home "$account_home"
+        --sort-order "$sort_order"
+        --launch-command "$launch_command"
+        --login-hint "$login_hint"
+        --cache-dir "$cache_dir"
+    )
+    (( force )) && command+=(--force)
+    "${command[@]}"
+}
+
 write_primary_account() {
-    local provider="$1" source_file="$2" account_home="$3" account_id name sort_order launch_command email record
+    local provider="$1" source_file="$2" account_home="$3"
+    local account_id name sort_order launch_command email record supplemental
     if [[ "$provider" == "claude" ]]; then
         account_id=claude-1
         name="Claude 1"
@@ -103,26 +123,21 @@ write_primary_account() {
             .activeDates
         )
     ' "$source_file") || return 1
+    if [[ "$provider" == "codex" ]] && supplemental=$(
+        collect_account_record codex "$account_id" "$name" "$name" "$account_home" \
+            "$sort_order" "$launch_command" 'Run `CODEX_HOME=~/.codex codex login` to authenticate Codex 1.'
+    ); then
+        record=$(jq -c --argjson supplemental "$supplemental" \
+            '.availableResets = ($supplemental.availableResets // 0)' <<<"$record") || return 1
+    fi
     write_record "$account_id" "$record"
 }
 
 collect_account() {
     local provider="$1" account_id="$2" name="$3" selector="$4" account_home="$5"
     local sort_order="$6" launch_command="$7" login_hint="$8" email record
-    local command=(
-        uv run "$plugin_dir/collect-account-limits.py"
-        --provider "$provider"
-        --account-id "$account_id"
-        --name "$name"
-        --selector-label "$selector"
-        --home "$account_home"
-        --sort-order "$sort_order"
-        --launch-command "$launch_command"
-        --login-hint "$login_hint"
-        --cache-dir "$cache_dir"
-    )
-    (( force )) && command+=(--force)
-    if ! record=$("${command[@]}"); then
+    if ! record=$(collect_account_record "$provider" "$account_id" "$name" "$selector" \
+        "$account_home" "$sort_order" "$launch_command" "$login_hint"); then
         echo "multi-agents: failed to collect $name" >&2
         return 1
     fi

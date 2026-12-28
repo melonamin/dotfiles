@@ -296,6 +296,7 @@ def codex_limit_window(window: Any) -> dict[str, Any] | None:
 def collect_codex(args: argparse.Namespace, account_home: Path) -> dict[str, Any]:
     result: dict[str, Any] = {
         "tierLabel": "",
+        "availableResets": 0,
         "limits": [],
         "usageStatusText": "",
         "authHelpText": args.login_hint,
@@ -328,9 +329,12 @@ def collect_codex(args: argparse.Namespace, account_home: Path) -> dict[str, Any
         account_message = rpc_request(process, 2, "account/read", timeout=5)
         limits_message = rpc_request(process, 3, "account/rateLimits/read", timeout=5)
         account = (account_message.get("result") or {}).get("account") or {}
-        rate_limits = (limits_message.get("result") or {}).get("rateLimits") or {}
+        limits_result = limits_message.get("result") or {}
+        rate_limits = limits_result.get("rateLimits") or {}
+        reset_credits = limits_result.get("rateLimitResetCredits") or {}
         plan = rate_limits.get("planType") or account.get("planType") or account.get("type") or ""
         result["tierLabel"] = str(plan)
+        result["availableResets"] = max(0, number(reset_credits.get("availableCount")))
         for window in (rate_limits.get("primary"), rate_limits.get("secondary")):
             parsed = codex_limit_window(window)
             if parsed is not None:

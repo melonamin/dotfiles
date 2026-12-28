@@ -6,6 +6,8 @@ profiles, and keeps shared transcript history in one combined view. Overview
 rows show each local sign-in email and open their matching account. Session
 pressure appears as an accent dot at
 75% and turns urgent at 90%; hover it for the session percentage and reset.
+Codex accounts show their available usage-reset count when at least one reset
+is available; accounts without reset credits stay visually unchanged.
 The bar icon turns urgent only when every configured subscription is exhausted
 by its general weekly or session window.
 

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "melonamin.multi-agents",
   "name": "Multi-account Agents",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "author": "melonamin",
   "license": "MIT",
   "description": "Weekly-limit overview for multiple Claude Code and Codex subscriptions, plus detailed limits and combined local usage.",
