@@ -1,6 +1,8 @@
 # Shared agent instructions
 
-Edit `shared.md`, then run from the dotfiles repository:
+`shared.md` applies everywhere. `hosts/<hostname>.md` (short, lowercase) holds
+rules for one machine, such as storage paths. Edit either, then run from the
+dotfiles repository:
 
 ```sh
 node agent-instructions/sync.cjs --apply --live
@@ -8,7 +10,10 @@ node agent-instructions/sync.cjs --check --live
 ```
 
 This updates the tracked `.claude/CLAUDE.md` and `.codex/AGENTS.md` copies and
-the live native files. `--check` is the default and never writes. Without
+the live native files. Tracked copies contain `shared.md` only; live files also
+get the current host's rules. A live file may be a symlink, but not into this
+repository: sync refuses, because it would write host rules into `shared.md`.
+`--check` is the default and never writes. Without
 `--live`, only the tracked copies are checked/generated. Live Codex uses
 `CODEX_HOME` if set, otherwise `~/.codex`; Claude uses `~/.claude`.
 

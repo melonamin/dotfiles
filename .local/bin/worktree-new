@@ -1,0 +1,72 @@
+#!/usr/bin/env -S uv run --no-project --script
+"""Create or locate a worktree under <bulk>/worktrees/<owner>/<repo>/<branch>."""
+import pathlib
+import re
+import subprocess
+import sys
+from urllib.parse import quote
+
+BULK = pathlib.Path.home() / 'bulk' if sys.platform == 'darwin' else pathlib.Path('/mnt/bulk')
+
+def git(*args, check=True):
+    return subprocess.run(['git', *args], check=check, text=True, capture_output=True)
+
+def main():
+    if len(sys.argv) not in (2, 3) or sys.argv[1].startswith('-'):
+        raise ValueError('Usage: worktree-new BRANCH [BASE] (run inside the repository)')
+    branch = sys.argv[1]
+    git('check-ref-format', '--branch', branch)
+    # Read the shared registry first: never create a duplicate of an existing worktree.
+    primary = None
+    for record in git('worktree', 'list', '--porcelain', '-z').stdout.split('\0\0'):
+        fields = dict(line.partition(' ')[::2] for line in record.split('\0') if line)
+        if primary is None and 'worktree' in fields:
+            primary = pathlib.Path(fields['worktree'])
+        if fields.get('branch') == 'refs/heads/' + branch:
+            if not pathlib.Path(fields['worktree']).is_dir():
+                raise ValueError('Branch has a missing registered worktree; inspect it before creating another')
+            print(pathlib.Path(fields['worktree']).resolve())
+            return
+    origin = git('remote', 'get-url', 'origin', check=False).stdout.strip()
+    match = re.fullmatch(r'(?:git@github\.com:|https://github\.com/|ssh://git@github\.com/)([^/]+)/([^/]+?)(?:\.git)?', origin)
+    if match:
+        owner, repo = match.groups()
+    else:
+        # A local checkout or SSH host alias can still have an explicit namespace
+        # in the established primary-checkout layout.
+        canonical = pathlib.Path.home() / 'Developer/github.com'
+        if primary is None or not primary.is_relative_to(canonical) or len(primary.relative_to(canonical).parts) != 2:
+            raise ValueError('Cannot infer namespace: use a GitHub origin or a primary checkout under ~/Developer/github.com/OWNER/REPO')
+        owner, repo = primary.relative_to(canonical).parts
+    if any(x in ('.', '..') for x in (owner, repo)):
+        raise ValueError('Invalid origin namespace')
+    root = BULK / 'worktrees' / owner / repo
+    target = root / quote(branch, safe='-_.')
+    if target.exists() or target.is_symlink():
+        raise ValueError(f'Target already exists: {target}')
+    local = git('show-ref', '--verify', '--quiet', 'refs/heads/' + branch, check=False).returncode == 0
+    if local and len(sys.argv) == 3:
+        raise ValueError('Branch already exists; omit BASE to attach its existing history')
+    if local:
+        args = ['worktree', 'add', '--', str(target), branch]
+    else:
+        remote = git('show-ref', '--verify', '--quiet', 'refs/remotes/origin/' + branch, check=False).returncode == 0
+        if remote and len(sys.argv) == 2:
+            args = ['worktree', 'add', '--track', '-b', branch, '--', str(target), 'origin/' + branch]
+        else:
+            base = sys.argv[2] if len(sys.argv) == 3 else git('symbolic-ref', '--quiet', 'refs/remotes/origin/HEAD').stdout.strip()
+            if base.startswith('-') or not base:
+                raise ValueError('Specify an explicit BASE; the remote default could not be resolved')
+            git('rev-parse', '--verify', base + '^{commit}')
+            args = ['worktree', 'add', '-b', branch, '--', str(target), base]
+    root.mkdir(parents=True, exist_ok=True)
+    result = git(*args)
+    if result.stderr:
+        print(result.stderr, file=sys.stderr, end='')
+    print(target)
+
+try:
+    main()
+except (ValueError, subprocess.CalledProcessError) as error:
+    print(error.stderr if isinstance(error, subprocess.CalledProcessError) else str(error), file=sys.stderr)
+    sys.exit(1)

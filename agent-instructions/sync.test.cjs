@@ -35,4 +35,21 @@ test('sync detects drift without writing, then generates tracked and live copies
   assert.equal(run('--check').status, 1);
   assert.equal(fs.readFileSync(linked, 'utf8'), source);
   assert.equal(run('--apply', '--check').status, 2);
+
+  // Host rules reach live files only.
+  const host = os.hostname().split('.')[0].toLowerCase();
+  fs.mkdirSync(path.join(sourceDir, 'hosts'));
+  fs.writeFileSync(path.join(sourceDir, 'hosts', `${host}.md`), '# Host\n');
+  fs.writeFileSync(path.join(sourceDir, 'hosts', 'some-other-host.md'), '# Other\n');
+  assert.equal(run('--apply', '--live').status, 0);
+  assert.equal(fs.readFileSync(linked, 'utf8'), source + 'Another instruction.\n\n# Host\n');
+  assert.equal(fs.readFileSync(path.join(repo, '.claude/CLAUDE.md'), 'utf8'), source + 'Another instruction.\n');
+
+  // A live file symlinked to shared.md must not receive the combined text.
+  const shared = path.join(sourceDir, 'shared.md');
+  const before = fs.readFileSync(shared, 'utf8');
+  fs.rmSync(path.join(home, '.claude/CLAUDE.md'));
+  fs.symlinkSync(shared, path.join(home, '.claude/CLAUDE.md'));
+  assert.equal(run('--apply', '--live').status, 1);
+  assert.equal(fs.readFileSync(shared, 'utf8'), before);
 });

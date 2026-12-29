@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if [[ $# != 1 || ! $1 =~ ^[a-z0-9][a-z0-9_-]*$ ]]; then
+  echo 'Usage: stack-data-dir STACK_NAME' >&2
+  exit 2
+fi
+bulk=/mnt/bulk
+[[ $(uname) != Darwin ]] || bulk="$HOME/bulk"
+stack_dir="$bulk/docker/stacks/$1"
+mkdir -p -- "$stack_dir"
+printf '%s\n' "$stack_dir"

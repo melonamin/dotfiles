@@ -28,6 +28,7 @@
 # Git and shared state
 
 - Confirm the working directory, branch, upstream, and dirty state before git mutations. Preserve other worktrees and unrelated changes.
+- Never add AI attribution to commits, PRs, issues, or tags: no `Co-Authored-By: Claude …`, no `noreply@anthropic.com`, no "Generated with Claude Code". Do not copy such trailers from existing history.
 - Stage only the intended changes. Follow existing authorization for commits, pushes, PRs, merges, releases, and deployments; do not infer additional publication steps from a skill's recipe.
 - Before a push, confirm the intended remote branch and configured upstream. Do not assume the remote branch has the local branch's name.
 
