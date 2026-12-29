@@ -12,6 +12,7 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PATHS=(
     .aliases
     .local/agent-wrappers
+    .local/bin/dev-sync
     # TODO(sasha): decide which of the following you want live-linked vs
     # kept as archive-only in the repo (see install.sh conversation).
     # .exports
