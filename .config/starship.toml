@@ -14,11 +14,11 @@ format = "[\\[[$branch$tag](bold green)\\]](bold white)"
 [git_status]
 format = ' ([\[$conflicted$deleted$renamed$modified$staged$untracked$ahead_behind\]]($style))'
 [hostname]
-ssh_only = false
-format = "<[$hostname]($style)>"
-trim_at = "-"
-style = "bold dimmed white"
-disabled = true
+ssh_only = true
+format = "[$hostname]($style) "
+trim_at = "."
+style = "bold yellow"
+disabled = false
 [aws]
 disabled=true
 [package]
@@ -30,8 +30,4 @@ style = "bold green"
 format = "[$symbol$version]($style) "
 style = "bold green"
 [username]
-style_user = "bold dimmed blue"
-show_always = false
-format = """
-[$directory](bold cyan)($git_branch$git_state$git_status)
-$time $hostname $username [»](bold green) """
+disabled = true
