@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Antigravity CLI wrapper: routes agy through CLIProxyAPI (llm.wwh.lol).
+# agy only accepts a custom endpoint and key through the environment, so they
+# are scoped to this process instead of being exported by the shell.
+set -euo pipefail
+
+key_file="$HOME/.config/llm-proxy/api-key"
+if [[ ! -s "$key_file" ]]; then
+    echo "FAIL: proxy API key missing or empty: $key_file" >&2
+    exit 1
+fi
+
+GEMINI_API_KEY="$(<"$key_file")"
+export GEMINI_API_KEY
+export GOOGLE_GEMINI_BASE_URL="https://llm.wwh.lol"
+exec /opt/homebrew/bin/agy "$@"
